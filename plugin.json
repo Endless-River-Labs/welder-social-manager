@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "welder-social-manager",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "description": "Make a post in your AI chat and Welder puts it on TikTok, Instagram, YouTube, Facebook Pages, Threads, Bluesky and X — now or on a schedule.",
   "author": {
     "name": "Endless River Labs Ltd",
@@ -39,9 +39,9 @@
         "privacyPolicyURL": "https://weldergtm.com/privacy",
         "termsOfServiceURL": "https://weldergtm.com/terms",
         "defaultPrompt": [
-          "Write a post about my business and share it on Facebook and Threads",
-          "Post my photo to Instagram with a caption you write",
-          "Plan 3 posts for this week and show me each one before it goes out"
+          "Help me make my first post. Ask me which network to use and show me a preview.",
+          "Write a caption for my photo and preview it for Instagram.",
+          "Help me schedule one video on a channel I choose."
         ],
         "brandColor": "#FF4FA0",
         "brandColorDark": "#FF4FA0",
@@ -108,7 +108,7 @@
         "commerce_description": "MCP tools publish user-approved content and read account data; they do not initiate checkout, purchases or financial transactions."
       },
       "publication": {
-        "release_notes": "Clarifies how to start: make a post in chat and post it now or at a time you choose. New starter prompts, Facebook Pages listed with the other networks, guidance for attached files and access notices. Tool names stay the same; supported hosts gain attached files, batch uploads and per-network captions. Results open with a short status line and a setup step."
+        "release_notes": "Starts with one clear step: the assistant asks what to post and where, shows a preview, then publishes. New starter prompts for a first post, a caption for your photo and one scheduled video. The get-started guide follows the next step Welder returns for your accounts instead of introducing every network. Tool names stay the same."
       }
     }
   }

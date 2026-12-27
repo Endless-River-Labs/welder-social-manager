@@ -36,9 +36,9 @@ Welder provides the connection, posting, scheduling and account data. Your assis
 
 ## Connect Welder
 
-Install the plugin in your supported assistant, sign in to [Welder](https://weldergtm.com) or create an account when you connect, and connect your social accounts when a post needs them. Provider sign-in happens on the network's own website. You do not share social passwords with your assistant.
+Add the plugin to your assistant, sign in to [Welder](https://weldergtm.com) or create an account when you connect, and connect your social accounts when a post needs them. Provider sign-in happens on the network's own website. You do not share social passwords with your assistant.
 
-Attach a photo or video in the chat and your assistant passes it to Welder; coding apps upload local files directly. One post can carry per-network captions through `options.<network>.caption`. YouTube visibility defaults to public when the account allows it; for TikTok, your assistant asks who can see each video. Your assistant can use the options you approve.
+Attach a photo or video in the chat where your app passes files on to Welder, or add it where your assistant shows you; coding apps upload local files directly. One post can carry per-network captions through `options.<network>.caption`. YouTube visibility defaults to public when the account allows it; for TikTok, your assistant asks who can see each video. Your assistant can use the options you approve.
 
 Read access supports context, account lists and stored performance reports. Uploading, connecting accounts, posting, canceling and deleting require publishing access. Refreshing post metrics and reading comments also require publishing access because they may update state or consume account usage. X posting and comment reads require the appropriate X entitlement. Account and format support depend on each network's permissions. Some analytics and comment permissions remain unavailable; Welder identifies missing data rather than reporting it as zero. Live-post deletion is supported on X and Bluesky, and on YouTube and Facebook where the connection allows it.
 
@@ -54,7 +54,7 @@ On top of that access, Welder provides:
 - **One request, many networks:** a single post can go to several networks and accounts, with a different caption per network.
 - **One scheduler:** approved posts can be scheduled up to 30 days ahead across all networks, and pending ones can be canceled.
 - **Publishing that survives failures:** every network gets its own queue entry with saved progress and resumable uploads. Retrying with the same `idempotency_key` never creates a duplicate. If a network loses a response, Welder checks whether the post went out instead of posting again.
-- **Media handling for chat:** photos and videos attached in the chat reach Welder with no separate upload step for the person, and images are prepared for each network's format.
+- **Media handling for chat:** each photo or video is added once, in the chat or in the place your assistant shows, and images are prepared for each network's format.
 - **Results across networks:** post metrics and supported comments in one place. Data a network does not share is reported as missing, never as zero.
 - **Account safety:** network tokens are encrypted on Welder's servers and never reach the assistant. Access is scoped, a person can grant read-only access, and tools that publish are marked so the host asks first.
 
@@ -65,11 +65,11 @@ On top of that access, Welder provides:
 /plugin install welder-social-manager@welder-plugins
 ```
 
-The Claude Directory listing is available after Anthropic review. Direct installation from this repository is a separate distribution path.
+Welder is also in the [Claude directory](https://claude.ai/plugins/id/7bfd4e11-ced3-4f2c-aad4-3ad7b9b42286%40anthropic-plugin-directory). Direct installation from this repository is a separate distribution path.
 
 ## ChatGPT and Codex
 
-The root portable manifest and remote connection configuration package the same five workflows for supported hosts. OpenAI Directory availability follows OpenAI review. The package also includes Claude-compatible manifests.
+The root portable manifest and remote connection configuration package the same five workflows for supported hosts. Welder is also in the [ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6abf7c4f88b48191bca8d130920df442). The package also includes Claude-compatible manifests.
 
 For direct Git marketplace installation in Codex CLI:
 
@@ -118,7 +118,7 @@ After connecting, ask your assistant to show your accounts or prepare your first
 
 ## What the plugin sends and runs
 
-This package contains readable instructions, connection metadata and brand images. It installs no executable server, lifecycle hooks or background process. On a tool call, your host sends the requested content, media references, account selection and options to Welder at `weldergtm.com`. Welder stores and processes them through its service, then sends an approved post to the selected connected social platforms through their APIs. Direct uploads go to Welder's Supabase storage through a short-lived destination returned by Welder. Welder may fetch a public HTTPS media URL when you request an import. Credentials and media upload destinations are never bundled in this repository. OAuth discovery uses `https://weldergtm.com/.well-known/*`; registration, consent and tokens use `https://weldergtm.com/oauth/*`, with `read` and `publish` scopes.
+This package contains readable instructions, connection metadata and brand images. It contains no executable server and starts no background process. On a tool call, your host sends the requested content, media references, account selection and options to Welder at `weldergtm.com`. Welder stores and processes them through its service, then sends an approved post to the selected connected social platforms through their APIs. Direct uploads go to Welder's Supabase storage through a short-lived destination returned by Welder. Welder may fetch a public HTTPS media URL when you request an import. Credentials and media upload destinations are never bundled in this repository. OAuth discovery uses `https://weldergtm.com/.well-known/*`; registration, consent and tokens use `https://weldergtm.com/oauth/*`, with `read` and `publish` scopes.
 
 Original media is normally kept for seven days; a scheduled post keeps it until seven days after its scheduled time. Post history retains the caption, metadata and one small cover image while the workspace exists. Available metrics and comments come from connected networks; their privacy policies also apply. Your assistant can use them to prepare recommendations, without guaranteed reach or growth.
 
